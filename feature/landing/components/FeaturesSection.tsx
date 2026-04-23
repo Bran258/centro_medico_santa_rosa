@@ -1,102 +1,91 @@
-import React from 'react';
-import Image from 'next/image';
+"use client";
+
+import { motion } from 'framer-motion';
 import { BadgeCheck, Leaf, Microscope } from 'lucide-react';
-import MotionWrapper from '@/shared/components/MotionWrapper';
 
-
-const FeaturesSection = () => {
+export default function FeaturesSection() {
     const features = [
         {
-            icon: <BadgeCheck className="text-[#B35E26]" size={24} />,
+            icon: <BadgeCheck className="text-white w-8 h-8" />,
             title: "Acreditación Internacional",
-            description: "Nuestros protocolos superan los estándares globales de seguridad del paciente."
+            description: "Nuestros protocolos superan los más altos estándares globales de seguridad y cuidado del paciente.",
+            delay: 0.1
         },
         {
-            icon: <Leaf className="text-[#B35E26]" size={24} />,
+            icon: <Leaf className="text-white w-8 h-8" />,
             title: "Entorno Sanador",
-            description: "Instalaciones diseñadas bajo principios de arquitectura biosaludable para reducir el estrés."
+            description: "Instalaciones diseñadas bajo principios de arquitectura biosaludable para reducir el estrés de tu visita.",
+            delay: 0.2
         },
         {
-            icon: <Microscope className="text-[#B35E26]" size={24} />,
-            title: "Laboratorio Propio",
-            description: "Resultados rápidos y precisos sin necesidad de traslados adicionales."
+            icon: <Microscope className="text-white w-8 h-8" />,
+            title: "Tecnología de Punta",
+            description: "Resultados rápidos y precisos sin necesidad de traslados adicionales gracias a nuestro equipo propio.",
+            delay: 0.3
         }
     ];
 
     return (
-        <section id="por-que-elegirnos" className="w-full max-w-7xl mx-auto px-6 py-24 bg-white">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <section id="por-que-elegirnos" className="w-full bg-white py-24 relative overflow-hidden">
+            
+            {/* Elementos Decorativos */}
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-sky-200 to-transparent"></div>
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-sky-50 rounded-[100%] blur-[80px] -z-10 pointer-events-none"></div>
 
-                {/* IZQUIERDA */}
-                <div className="space-y-12">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
 
-                    <MotionWrapper direction="bottom">
-                        <div className="space-y-4">
-                            <h2 className="text-4xl font-bold text-slate-900 leading-tight">
-                                La diferencia está en el <br />
-                                <span className="text-[#2D4A9E] italic font-medium">
-                                    detalle clínico.
-                                </span>
-                            </h2>
-                        </div>
-                    </MotionWrapper>
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center max-w-3xl mx-auto mb-20"
+                >
+                    <span className="text-[#FF6B00] text-sm font-black tracking-[0.2em] uppercase block mb-4">
+                        Por qué elegirnos
+                    </span>
+                    <h2 className="text-4xl md:text-5xl font-black text-[#0B2545] leading-tight">
+                        La diferencia está en el <br className="hidden md:block" />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] to-orange-400 relative inline-block">
+                            detalle clínico.
+                            <svg className="absolute w-full h-3 -bottom-1 left-0 text-orange-200/50" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+                            </svg>
+                        </span>
+                    </h2>
+                </motion.div>
 
-                    <div className="space-y-10">
-                        {features.map((item, index) => (
-                            <MotionWrapper
-                                key={index}
-                                direction="left"
-                                delay={index * 0.15}
-                            >
-                                <div className="flex gap-5">
-                                    <div className="flex-shrink-0 mt-1">
-                                        {item.icon}
-                                    </div>
-                                    <div className="space-y-1">
-                                        <h3 className="text-lg font-bold text-slate-800">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-slate-500 text-sm leading-relaxed max-w-md">
-                                            {item.description}
-                                        </p>
-                                    </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                    {features.map((item, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: item.delay, duration: 0.5, ease: "easeOut" }}
+                            className="group relative bg-white rounded-[2rem] p-10 text-center border border-sky-100 hover:border-sky-200 shadow-lg shadow-sky-900/5 hover:shadow-2xl hover:shadow-[#0B2545]/10 transition-all duration-500 hover:-translate-y-2 overflow-hidden"
+                        >
+                            {/* Hover background effect */}
+                            <div className="absolute inset-0 bg-gradient-to-b from-[#eef6fc] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                            <div className="relative z-10 flex flex-col items-center">
+                                <div className="w-20 h-20 bg-[#0B2545] rounded-3xl rotate-3 group-hover:rotate-12 transition-transform duration-500 flex items-center justify-center mb-8 shadow-xl shadow-[#0B2545]/20">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-3xl"></div>
+                                    {item.icon}
                                 </div>
-                            </MotionWrapper>
-                        ))}
-                    </div>
-
-                </div>
-
-                {/* DERECHA */}
-                <div className="relative">
-
-                    <MotionWrapper direction="right">
-                        <div className="relative z-0 ml-auto w-[90%] aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
-                            <Image
-                                src="/clinic-hallway.jpg"
-                                alt="Instalaciones clínicas"
-                                fill
-                                className="object-cover"
-                            />
-                        </div>
-                    </MotionWrapper>
-
-                    <MotionWrapper direction="bottom" delay={0.2}>
-                        <div className="absolute -bottom-12 left-0 z-10 w-[55%] aspect-square rounded-[2.5rem] overflow-hidden border-[12px] border-white shadow-2xl">
-                            <Image
-                                src="/doctor-working.jpg"
-                                alt="Detalle clínico"
-                                fill
-                                className="object-cover"
-                            />
-                        </div>
-                    </MotionWrapper>
-
+                                
+                                <h3 className="text-2xl font-black text-[#0B2545] mb-4 group-hover:text-[#FF6B00] transition-colors duration-300">
+                                    {item.title}
+                                </h3>
+                                
+                                <p className="text-[#1a4b7c] font-medium leading-relaxed">
+                                    {item.description}
+                                </p>
+                            </div>
+                        </motion.div>
+                    ))}
                 </div>
 
             </div>
         </section>
     );
-};
-
-export default FeaturesSection;
+}
