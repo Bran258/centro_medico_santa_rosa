@@ -12,11 +12,15 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* FIX BASE */
+html, body {
+  height: 100%;
+}
+
+/* 🔥 SCROLL SUAVE + OFFSET GLOBAL */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
 }
 
 body {
