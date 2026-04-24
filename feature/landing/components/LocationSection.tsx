@@ -5,10 +5,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Phone, Navigation, Calendar } from 'lucide-react';
 import { Maplibre } from '@/shared/components/Maplibre';
+import { useBooking } from '../context/BookingContext';
 
 const COORDINATES: [number, number] = [-77.0428, -12.0464]; // Ajustar a ubicación real
 
 export const LocationSection = () => {
+    const { openModal } = useBooking();
     return (
         <section id="ubicacion"  className="py-24 bg-white">
             <div className="container mx-auto px-6">
@@ -49,7 +51,10 @@ export const LocationSection = () => {
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                            <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-100">
+                            <button 
+                                onClick={openModal}
+                                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-100"
+                            >
                                 <Calendar size={20} />
                                 Agendar Cita
                             </button>
