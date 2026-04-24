@@ -4,11 +4,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, Star } from "lucide-react";
 import { doctors } from "../data/data_doctores";
+import { useBooking } from "../context/BookingContext";
 
 
 export default function Doctors() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-
+  const { openModal } = useBooking();
   const { scrollYProgress } = useScroll({
     target: containerRef as React.RefObject<HTMLElement>,
     offset: ["start end", "end start"],
@@ -124,7 +125,7 @@ export default function Doctors() {
                   {doc.desc}
                 </p>
 
-                {/* Rating (opcional pero ya corregido con Star importado) */}
+                {/* Rating */}
                 <div className="flex items-center gap-1 mb-6">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
@@ -140,7 +141,10 @@ export default function Doctors() {
                   </span>
                 </div>
 
-                <button className="w-full py-4 rounded-xl bg-white/10 text-white font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-[#0B2545] transition-all duration-300 border border-white/5">
+                <button 
+                  onClick={openModal}
+                  className="w-full py-4 rounded-xl bg-white/10 text-white font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-[#0B2545] transition-all duration-300 border border-white/5"
+                >
                   Agendar Cita
                 </button>
               </div>

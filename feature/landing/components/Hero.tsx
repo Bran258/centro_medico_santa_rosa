@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import Link from "next/dist/client/link";
 import { useRef } from "react";
+import { useBooking } from "../context/BookingContext";
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
@@ -19,6 +20,7 @@ const fadeInSlideUp: Variants = {
 
 export default function Hero() {
   const heroRef = useRef(null);
+  const { openModal } = useBooking();
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"]
@@ -78,17 +80,27 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={fadeInSlideUp} className="pt-6">
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <Link
-                href="/servicios"
-                className="inline-block bg-[#FF6B00] text-white px-8 py-4 rounded-md font-bold tracking-wide hover:bg-[#e66000] transition-colors shadow-lg shadow-orange-500/30 uppercase text-sm"
+            <div className="flex flex-col sm:flex-row gap-4">
+              <motion.button 
+                onClick={openModal}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="bg-[#FF6B00] text-white px-8 py-4 rounded-md font-bold tracking-wide hover:bg-[#e66000] transition-colors shadow-lg shadow-orange-500/30 uppercase text-sm"
               >
-                CONOCE NUESTROS SERVICIOS
-              </Link>
-            </motion.div>
+                AGENDAR CITA
+              </motion.button>
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <Link
+                  href="/servicios"
+                  className="inline-block bg-white text-[#0B2545] border-2 border-[#0B2545] px-8 py-3.5 rounded-md font-bold tracking-wide hover:bg-[#0B2545] hover:text-white transition-colors uppercase text-sm"
+                >
+                  CONOCE NUESTROS SERVICIOS
+                </Link>
+              </motion.div>
+            </div>
           </motion.div>
         </motion.div>
       </div>

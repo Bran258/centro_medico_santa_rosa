@@ -4,11 +4,13 @@ import { usePathname, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useBooking } from '../context/BookingContext';
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const { openModal } = useBooking();
 
   const links = [
     { name: 'INICIO', href: '/' },
@@ -93,7 +95,10 @@ export default function Navbar() {
           </div>
 
           {/* CTA DESKTOP */}
-          <button className="hidden md:block bg-[#FF6B00] text-white px-6 py-2.5 rounded-lg font-bold uppercase text-xs hover:bg-[#e66000] transition">
+          <button 
+            onClick={openModal}
+            className="hidden md:block bg-[#FF6B00] text-white px-6 py-2.5 rounded-lg font-bold uppercase text-xs hover:bg-[#e66000] transition shadow-lg shadow-orange-500/20"
+          >
             Agendar Cita
           </button>
 
@@ -140,7 +145,10 @@ export default function Navbar() {
             </div>
 
             {/* CTA */}
-            <button className="mt-auto bg-[#FF6B00] text-white py-3 rounded-lg font-bold uppercase text-xs">
+            <button 
+              onClick={() => { setOpen(false); openModal(); }}
+              className="mt-auto bg-[#FF6B00] text-white py-3 rounded-lg font-bold uppercase text-xs"
+            >
               Agendar Cita
             </button>
           </motion.div>
