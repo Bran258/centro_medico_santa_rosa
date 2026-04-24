@@ -22,7 +22,7 @@ export default function LaboratorySection() {
     ];
 
     return (
-        <section ref={containerRef} className="relative py-24 bg-white overflow-hidden">
+        <section id="laboratorio" ref={containerRef} className="relative py-24 bg-white overflow-hidden">
             
             {/* Elementos decorativos */}
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-sky-100/50 rounded-full blur-[80px] pointer-events-none -z-10"></div>
@@ -103,7 +103,7 @@ export default function LaboratorySection() {
                             className="absolute bottom-10 -left-6 lg:-left-12 bg-white p-5 pr-8 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] z-20 flex items-center gap-4"
                         >
                             <div className="w-14 h-14 bg-[#FF6B00] rounded-full flex items-center justify-center text-white font-black text-xl shadow-lg shadow-orange-500/40">
-                                1h
+                                24h
                             </div>
                             <div>
                                 <p className="text-[#0B2545] font-black text-xl leading-none mb-1">Resultados</p>

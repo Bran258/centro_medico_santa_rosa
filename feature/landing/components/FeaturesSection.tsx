@@ -54,7 +54,7 @@ export default function FeaturesSection() {
                     </h2>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <div className="cursor-pointer  grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
                     {features.map((item, index) => (
                         <motion.div
                             key={index}

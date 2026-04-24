@@ -36,8 +36,8 @@ export default function Especialidades() {
                             Atención integral para <br /> cada etapa de tu vida.
                         </h2>
                     </div>
-                    <button className="hidden md:flex items-center gap-2 text-[#0B2545] font-bold uppercase tracking-widest text-sm border-b-2 border-[#FF6B00] pb-1 hover:text-[#FF6B00] transition-colors group">
-                        Ver todas
+                    <button className="cursor-pointer hidden md:flex items-center gap-2 text-[#0B2545] font-bold uppercase tracking-widest text-sm border-b-2 border-[#FF6B00] pb-1 hover:text-[#FF6B00] transition-colors group">
+                        Ver nuestros servicios
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
                 </motion.div>
@@ -70,7 +70,7 @@ export default function Especialidades() {
                                 <p className="text-white/80 text-lg font-medium max-w-lg mb-6">
                                     {featured.description}
                                 </p>
-                                <button className="bg-white/20 backdrop-blur-md border border-white/30 text-white px-6 py-2.5 rounded-lg font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-[#0B2545] transition-colors">
+                                <button className="cursor-pointer bg-white/20 backdrop-blur-md border border-white/30 text-white px-6 py-2.5 rounded-lg font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-[#0B2545] transition-colors">
                                     Conocer más
                                 </button>
                             </div>
