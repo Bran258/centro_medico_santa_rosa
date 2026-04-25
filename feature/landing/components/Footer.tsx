@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, Calendar } from "lucide-react";
 import MotionWrapper from "@/shared/components/MotionWrapper";
+import LegalModal from "@/shared/components/LegalModal";
+import { termsContent, privacyContent } from "../data/Legal";
 
 export default function Footer() {
     const footerLinks = [
         { label: "Nosotros", href: "/#nosotros" },
         { label: "Laboratorio", href: "/servicios/#laboratorio" },
         { label: "Nuestro equipo", href: "/#equipo-medico" },
-        { label: "Canal de Integridad", href: "/#canal-integridad" },
+        { label: "Ubicanos", href: "/servicios/#ubicacion" },
     ];
 
     return (
@@ -60,10 +62,22 @@ export default function Footer() {
                         </div>
 
                         <div className="pt-4 space-y-2 flex flex-col">
-                            <Link href="#" className="hover:text-white/80">Términos</Link>
-                            <Link href="#" className="hover:text-white/80">Cookies</Link>
-                            <Link href="#" className="hover:text-white/80">Privacidad</Link>
+
+                            <LegalModal
+                                title="Términos y Condiciones"
+                                content={termsContent}
+                                triggerText="Términos y Condiciones"
+                            />
+
+                            <LegalModal
+                                title="Política de Privacidad"
+                                content={privacyContent}
+                                triggerText="Política de Privacidad"
+                            />
+
                         </div>
+
+
 
                     </MotionWrapper>
 

@@ -13,16 +13,14 @@ const SpecialtyCTA = () => {
                         ¿No encuentras tu especialidad?
                     </h2>
                     <p className="text-white/80 text-sm md:text-base max-w-lg font-medium">
-                        Contamos con más de 30 especialidades médicas y un equipo multidisciplinario listo para atenderte.
+                        Ver nuestros servicios disponibles o contáctanos para más información sobre nuestras especialidades médicas.
                     </p>
                 </div>
-
-                {/* Botón de acción */}
                 <Link
-                    href="/directorio"
+                    href="/servicios"
                     className="bg-white text-slate-800 px-8 py-4 rounded-2xl font-bold text-sm hover:bg-slate-50 transition-colors shadow-sm whitespace-nowrap"
                 >
-                    Ver directorio completo
+                    ver servicios disponibles
                 </Link>
             </div>
         </div>

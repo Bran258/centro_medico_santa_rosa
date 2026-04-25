@@ -3,13 +3,16 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, Star } from "lucide-react";
-import { doctors } from "../data/data_doctores";
+import { Doctor, doctors } from "../data/data_doctores";
 import { useBooking } from "../context/BookingContext";
 
+import { useState } from "react";
+import DoctorModal from "./DoctorModal";
 
 export default function Doctors() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { openModal } = useBooking();
+  const [openList, setOpenList] = useState(false);
   const { scrollYProgress } = useScroll({
     target: containerRef as React.RefObject<HTMLElement>,
     offset: ["start end", "end start"],
@@ -69,8 +72,11 @@ export default function Doctors() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <button className="flex items-center gap-2 text-white font-bold uppercase tracking-widest text-sm border-b-2 border-[#FF6B00] pb-1 hover:text-[#FF6B00] transition-colors group">
-              Ver lista completa
+            <button
+              onClick={() => setOpenList(true)}
+              className="flex items-center gap-2 text-white font-bold uppercase tracking-widest text-sm border-b-2 border-[#FF6B00] pb-1 hover:text-[#FF6B00] transition-colors group"
+            >
+              Ver equipo completo
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </motion.div>
@@ -131,8 +137,8 @@ export default function Doctors() {
                     <Star
                       key={i}
                       className={`w-4 h-4 ${i < Math.round(doc.rating)
-                          ? "text-yellow-400 fill-yellow-400"
-                          : "text-white/20"
+                        ? "text-yellow-400 fill-yellow-400"
+                        : "text-white/20"
                         }`}
                     />
                   ))}
@@ -141,17 +147,23 @@ export default function Doctors() {
                   </span>
                 </div>
 
-                <button 
+                <button
                   onClick={openModal}
                   className="w-full py-4 rounded-xl bg-white/10 text-white font-bold text-sm uppercase tracking-wider hover:bg-white hover:text-[#0B2545] transition-all duration-300 border border-white/5"
                 >
-                  Agendar Cita
+                  Solicitar Atención
                 </button>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
+      <DoctorModal
+        open={openList}
+        onClose={() => setOpenList(false)}
+        doctors={doctors}
+      />
     </section>
+
   );
 }

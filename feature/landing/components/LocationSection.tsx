@@ -56,7 +56,7 @@ export const LocationSection = () => {
                                 className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-100"
                             >
                                 <Calendar size={20} />
-                                Agendar Cita
+                                Solicitar Atención
                             </button>
                             <a
                                 href={`https://www.google.com/maps?q=${COORDINATES[1]},${COORDINATES[0]}`}

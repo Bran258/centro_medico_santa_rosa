@@ -87,7 +87,7 @@ export default function Hero() {
                 whileTap={{ scale: 0.97 }}
                 className="bg-[#FF6B00] text-white px-8 py-4 rounded-md font-bold tracking-wide hover:bg-[#e66000] transition-colors shadow-lg shadow-orange-500/30 uppercase text-sm"
               >
-                AGENDAR CITA
+                SOLICITAR ATENCIÓN
               </motion.button>
               <motion.div
                 whileHover={{ scale: 1.03 }}

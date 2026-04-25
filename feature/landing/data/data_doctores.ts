@@ -5,7 +5,7 @@ export type Doctor = {
   desc: string;
   img: string;
   rating: number;
-  delay: number;
+  delay?: number;
 };
 
 export const doctors: Doctor[] = [

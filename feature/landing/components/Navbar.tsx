@@ -99,7 +99,7 @@ export default function Navbar() {
             onClick={openModal}
             className="hidden md:block bg-[#FF6B00] text-white px-6 py-2.5 rounded-lg font-bold uppercase text-xs hover:bg-[#e66000] transition shadow-lg shadow-orange-500/20"
           >
-            Agendar Cita
+            Solicitar Atención
           </button>
 
           {/* MOBILE BUTTON */}
@@ -149,7 +149,7 @@ export default function Navbar() {
               onClick={() => { setOpen(false); openModal(); }}
               className="mt-auto bg-[#FF6B00] text-white py-3 rounded-lg font-bold uppercase text-xs"
             >
-              Agendar Cita
+              Solicitar Atención
             </button>
           </motion.div>
         </div>
