@@ -15,10 +15,10 @@ export default function LaboratorySection() {
     const scaleImage = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
 
     const points = [
-        "Perfiles bioquímicos completos",
-        "Exámenes de hematología y coagulación",
-        "Inmunología y marcadores tumorales",
-        "Resultados en línea las 24 horas"
+        "Hematología y Bioquímica completa",
+        "Inmunología (VIH, Hepatitis, Dengue, etc.)",
+        "Parasitología y Uroanálisis",
+        "Pruebas especiales y cultivos"
     ];
 
     return (

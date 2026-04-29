@@ -7,7 +7,7 @@ import { MapPin, Clock, Phone, Navigation, Calendar } from 'lucide-react';
 import { Maplibre } from '@/shared/components/Maplibre';
 import { useBooking } from '../context/BookingContext';
 
-const COORDINATES: [number, number] = [-77.0428, -12.0464]; // Ajustar a ubicación real
+const COORDINATES: [number, number] = [-69.1828437383649, -12.59956511699476]; // Av. Fitzcarrald 252, Puerto Maldonado
 
 export const LocationSection = () => {
     const { openModal } = useBooking();
@@ -36,7 +36,7 @@ export const LocationSection = () => {
                             <InfoItem
                                 icon={<MapPin className="text-blue-600" />}
                                 title="Dirección Principal"
-                                desc="Av. Principal 1234, Santa Rosa, Lima"
+                                desc="Av. Fitzcarrald Nº 252"
                             />
                             <InfoItem
                                 icon={<Clock className="text-blue-600" />}
@@ -46,7 +46,7 @@ export const LocationSection = () => {
                             <InfoItem
                                 icon={<Phone className="text-blue-600" />}
                                 title="Central Telefónica"
-                                desc="(01) 456-7890"
+                                desc="951 779 412 / 930 110 018"
                             />
                         </div>
 

@@ -1,26 +1,67 @@
 export const services = [
   {
-    title: "Pediatría",
+    title: "Medicina General",
     description:
-      "Cuidado especializado y preventivo para los más pequeños del hogar.",
-    icon: "baby",
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&q=80&w=800",
+      "Atención médica primaria y preventiva, diagnóstico y tratamiento de enfermedades comunes.",
+    icon: "stethoscope",
     featured: true,
-    
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800",
   },
   {
-    title: "Cardiología Avanzada",
+    title: "Ginecología y Obstetricia",
     description:
-      "Diagnóstico y tratamiento preciso con equipos de última generación para el cuidado de tu corazón.",
-    icon: "heart",
+      "Salud integral de la mujer, control de embarazo, planificación familiar y atención de parto.",
+    icon: "user",
     featured: false,
     highlight: true,
   },
   {
-    title: "Neurología",
+    title: "Pediatría",
     description:
-      "Evaluación experta para trastornos del sistema nervioso.",
+      "Cuidado especializado, control de crecimiento y atención preventiva para los más pequeños del hogar.",
+    icon: "baby",
+    featured: false,
+  },
+  {
+    title: "Medicina Interna",
+    description:
+      "Diagnóstico y tratamiento integral y no quirúrgico de enfermedades que afectan a los adultos.",
+    icon: "activity",
+    featured: false,
+  },
+  {
+    title: "Traumatología",
+    description:
+      "Atención especializada en prevención, diagnóstico y tratamiento de lesiones del sistema locomotor.",
+    icon: "bone",
+    featured: false,
+  },
+  {
+    title: "Psicología",
+    description:
+      "Apoyo emocional, evaluación y terapia psicológica para el bienestar mental de nuestros pacientes.",
     icon: "brain",
     featured: false,
   },
+  {
+    title: "Gastroenterología",
+    description:
+      "Prevención, diagnóstico y tratamiento de las enfermedades del sistema digestivo.",
+    icon: "activity",
+    featured: false,
+  },
+  {
+    title: "Urología",
+    description:
+      "Especialistas en el sistema urinario y atención médica del aparato reproductor masculino.",
+    icon: "activity",
+    featured: false,
+  },
+  {
+    title: "Infectología",
+    description:
+      "Estudio, prevención, diagnóstico clínico y tratamiento de las enfermedades infecciosas.",
+    icon: "microscope",
+    featured: false,
+  }
 ];
