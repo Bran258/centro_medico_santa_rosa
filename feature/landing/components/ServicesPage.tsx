@@ -2,6 +2,8 @@ import MotionWrapper from "@/shared/components/MotionWrapper";
 import { services } from "../data/services";
 import LaboratorySection from "./LaboratorySection";
 import { LocationSection } from "./LocationSection";
+import UltrasoundSection from "./UltrasoundSection";
+import TopicoSection from "./TopicoSection";
 
 export default function ServicesPage() {
     return (
@@ -74,9 +76,16 @@ export default function ServicesPage() {
 
                 </div>
             </section>
-            {/* ===================== LAB SECTION (OTRA SECCIÓN REAL) ===================== */}
+            {/* ===================== ULTRASOUND SECTION ===================== */}
+            <UltrasoundSection />
+            
+            {/* ===================== TOPICO SECTION ===================== */}
+            <TopicoSection />
+
+            {/* ===================== LAB SECTION ===================== */}
             <LaboratorySection />
-                {/* ===================== LOCATION SECTION (OTRA SECCIÓN REAL) ===================== */}
+            
+            {/* ===================== LOCATION SECTION ===================== */}
             <LocationSection/>
         </>
 

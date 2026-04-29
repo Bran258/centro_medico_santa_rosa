@@ -1,18 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart, Baby, Brain, ArrowRight } from "lucide-react";
+import { Heart, Baby, Brain, ArrowRight, Stethoscope, User, Activity, Bone, Microscope } from "lucide-react";
 import { services } from "../data/services";
 
 const iconMap = {
     heart: Heart,
     baby: Baby,
     brain: Brain,
+    stethoscope: Stethoscope,
+    user: User,
+    activity: Activity,
+    bone: Bone,
+    microscope: Microscope,
 };
 
 export default function Especialidades() {
     const featured = services.find((s) => s.featured);
-    const others = services.filter((s) => !s.featured);
+    const others = services.filter((s) => !s.featured).slice(0, 2);
 
     return (
         <section id="especialidades" className="w-full bg-[#f4f9fd] py-24 relative overflow-hidden">

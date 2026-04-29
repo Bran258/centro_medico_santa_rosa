@@ -75,8 +75,8 @@ export default function Footer() {
                             <div className="flex gap-3">
                                 <Phone size={18} />
                                 <div>
-                                    <p>(01) 224-2224</p>
-                                    <p>(01) 224-2226</p>
+                                    <p>951 779 412</p>
+                                    <p>930 110 018</p>
                                 </div>
                             </div>
 
@@ -87,7 +87,7 @@ export default function Footer() {
 
                             <div className="flex gap-3">
                                 <MapPin size={18} />
-                                <p>Av. Principal 1234, Lima</p>
+                                <p>Av. Fitzcarrald Nº 252</p>
                             </div>
                         </div>
                     </MotionWrapper>
